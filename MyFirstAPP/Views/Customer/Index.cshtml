@@ -1,0 +1,190 @@
+﻿@using MyFirstAPP.Models;
+@using DAL.Entities;
+@{
+    ViewData["Title"] = "Customer List";
+}
+<style>
+    #btnCreate {
+        width: 300px;
+        height: 50px;
+        border: none;
+        padding: 10px;
+        color: black;
+        background-color: #b686e0;
+        border-radius: 10px;
+        cursor: pointer;
+        
+    }
+
+    #btnCreate:hover{
+        box-shadow : 0px 5px 10px black;
+        transition: box-shadow 0.4s ;
+        background-color: #9955d4;
+        color: white;
+    }
+
+    #searchId{
+        border-radius:15px;
+        padding:5px;
+        height:50px;
+        width:280px;
+        color:black;
+        font-size:18px;
+        text-align:center;
+        border: 2px solid indigo;
+    }
+
+    #searchButton{
+        width: 70px;
+        height: 50px;
+        border: none;
+        padding: 10px;
+        color: black;
+        background-color: #b686e0;
+        border-radius: 10px;
+        cursor: pointer;
+    }
+    #searchButton:hover{
+       box-shadow: 0px 5px 10px black;
+       transition: box-shadow 0.4s;
+       background-color: #9955d4;
+    }
+
+    
+</style>
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        @TempData["ErrorMessage"]
+        
+    </div>
+
+}
+<a id="btnCreate" class="btn" href="@Url.Action("Create", "Customer")">
+    <i class="fas fa-user-plus"></i>&nbsp; Create Customer
+</a>
+<br /><br />
+
+<div>
+    <input type="text" id="searchId" placeholder="ID ابحث عن العميل بواسطة " />
+    <button id="searchButton" class="btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+</div>
+
+<br />
+<br />
+<div id="pagination" class="btn-group" role="group" aria-label="Basic outlined example"></div>
+
+<div id="customersList" class="badwiTable">
+    <!-- سيتم ملء الجدول هنا عبر AJAX --> 
+</div>
+
+<div id="loading">
+    <i class="fas fa-spinner fa-spin"></i>&nbsp; Loading...
+</div>
+
+
+@section scripts {
+    <link href="~/css/badwitable.css" rel="stylesheet" />
+    <script src="~/js/badwitable.js" asp-append-version="true"></script>
+    <script src="~/js/pages/customer-index.js" asp-append-version="true"></script>
+
+
+    <script>
+       $(document).ready(function () {
+            loadData();
+       $('#searchButton').click(function () {
+        const searchId = $('#searchId').val();
+        if (searchId) {
+            window.location.href = `/Customer/Details?id=${searchId}`;
+        } else {
+            loadData(); // تحميل البيانات إذا لم يتم إدخال أي ID
+        }
+    });
+});
+
+        function loadData(customerId = '') {
+            $('#loading').show(); // عرض مؤشر التحميل
+            getData({
+                id: 'customersList',
+                url: `/Customer/GetData`,
+                customerId: customerId,
+                headers: [
+                    {
+                        name: 'Id',
+                        label: 'Id'
+                    },
+                    {
+                        name: 'CustomerName',
+                        label: 'Customer Name'
+                    },
+                    {
+                        name: 'Phone',
+                        label: 'Phone'
+                    },
+                      {
+                      name: 'Action',
+                      label: 'Action',
+                      isHeadOnly: true,
+                      customHtml: function (record) {
+                          return `
+                        <a class="btn btn-outline-primary" href="/Customer/Edit?id=${record['id']}">
+                            <i class="fas fa-edit"></i>&nbsp; Edit
+                        </a>
+                        <a href="javascript:void(0);" onclick="deleteCustomer(${record['id']})" class="btn btn-outline-danger">
+                        <i class="fas fa-trash"></i>&nbsp; Delete
+                         </a>
+                         <a class="btn btn-outline-success" href="/Customer/Details?id=${record['id']}">
+                             <i class="fas fa-info-circle"></i>&nbsp; Details
+                         </a>
+                     `;
+            }
+        },
+                ],
+            });
+        }
+    </script>
+
+
+   <!-- <script>
+        $(document).ready(function () {
+            getData({
+                id: 'customersList',
+                url: `/Customer/GetData`,
+                ControllerName: `Customer`,
+                headers: [
+                    {
+                        name: 'Id',
+                        label: 'Id'
+                    },
+                    {
+                        name: 'CustomerName',
+                        label: 'Customer Name'
+                    },
+                    {
+                        name: 'Phone',
+                        label: 'Phone'
+                    },
+                    {
+                        name: 'Action',
+                        label: 'Action',
+                        isHeadOnly: true ,
+                        customHtml: function (record) {
+                            return `
+                                <a class="btn btn-outline-primary" href="/Customer/Edit?id=${record['id']}">
+                                    <i class="fas fa-edit"></i>&nbsp; Edit
+                                </a>
+                                        <a href="javascript:void(0);" onclick="deleteCustomer(${record['id']})" class="btn btn-outline-danger">
+                                      <i class="fas fa-trash"></i>&nbsp; Delete
+                                      </a>
+                                <a class="btn btn-outline-success" href="/Customer/Details?id=${record['id']}">
+                                    <i class="fas fa-info-circle"></i>&nbsp; Details
+                                </a>
+                            `;
+                        }
+                    },
+                ],
+            });
+        });
+    </script>
+    -->
+}

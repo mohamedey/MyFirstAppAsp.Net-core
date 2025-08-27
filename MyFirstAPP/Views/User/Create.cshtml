@@ -1,0 +1,43 @@
+﻿@model MyFirstAPP.Models.UserModel
+@{
+    ViewData["Title"] = "Create User";
+}
+<h2 style="text-align:center; padding:5px;">Create User</h2>
+<form  action="@Url.Content("~/User/Create")" method="post" enctype="application/x-www-form-urlencoded">
+    <div class="form-group">
+        @Html.HiddenFor(a => a.Id)
+    </div>
+    <div class="form-group">
+        <label for="Username" class="form-label">Username</label>
+        <input type="text" class="form-control" name="Username" id="Username" value="" />
+        <span asp-validation-for="Username" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label for="Password" class="form-label">Password</label>
+        <input type="password" class="form-control" name="Password" id="Password" value="" />
+        <span asp-validation-for="Password" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label for="Email" class="form-label">Email</label>
+        <input type="text" class="form-control" name="Email" id="Email" value="" />
+        <span asp-validation-for="Email" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label for="MobilePhone" class="form-label">MobilePhone</label>
+        <input type="text" class="form-control" name="MobilePhone" id="MobilePhone" value="" />
+        <span asp-validation-for="MobileNo" class="text-danger"></span>
+    </div>
+ 
+    <br />
+    <button type="submit" class="btn btn-primary">
+        <i class="fas fa-plus"></i>
+        &nbsp;
+        Create
+    </button>
+    <a href="@Url.Action("Index", "User")" class="btn btn-warning">
+        <i class="fas fa-arrow-left"></i>
+        &nbsp;
+        Back
+    </a>
+</form>
+

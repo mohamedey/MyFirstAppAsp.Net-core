@@ -1,0 +1,36 @@
+﻿@model MyFirstAPP.Models.UserModel
+@{
+    ViewData["Title"] = "User Details";
+}
+<style>
+    span{
+        color:blue;
+    }
+
+
+</style>
+ 
+<h2 style="text-align:center; padding:5px; color:green">User Details</h2>
+
+<div>
+    <label>UserID:</label>
+    <span>@Model.Id</span>
+</div>
+<div>
+    <label>Username:</label>
+    <span>@Model.Username</span>
+</div>
+<div>
+    <label>Email:</label>
+    <span>@Model.Email</span>
+</div>
+<div>
+    <label>Mobile Phone:</label>
+    <span>@Model.MobileNo</span>
+</div>
+<br />
+<a href="@Url.Action("Index", "User")" class="btn btn-warning">
+    <i class="fas fa-arrow-left"></i>
+    &nbsp;
+    Back to User Page
+</a>

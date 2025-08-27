@@ -1,0 +1,32 @@
+﻿@model MyFirstAPP.Models.CustomerModel
+@{
+    ViewData["Title"] = "Customer Details";
+}
+<style>
+    span {
+        color: blue;
+    }
+
+</style>
+
+<h2 style="text-align:center; padding:5px; color:green">Customer Details</h2>
+
+<div>
+    <label>CustomerID:</label>
+    <span>@Model.Id</span>
+</div>
+<div>
+    <label>Customer_Name:</label>
+    <span>@Model.CustomerName</span>
+</div>
+<div>
+    <label>Phone:</label>
+    <span>@Model.Phone</span>
+</div>
+<br />
+<a href="@Url.Action("Index", "Customer")" class="btn btn-warning">
+    <i class="fas fa-arrow-left"></i>
+    &nbsp;
+    Back to Customer Page
+</a>
+

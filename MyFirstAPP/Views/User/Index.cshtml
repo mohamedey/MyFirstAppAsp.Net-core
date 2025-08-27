@@ -1,0 +1,217 @@
+﻿@using MyFirstAPP.Models;
+@using DAL.Entities;
+@{
+    ViewData["Title"] = "User List";
+}
+<style>
+    #btnCreate {
+        width: 300px;
+        height: 50px;
+        border: none;
+        padding: 10px;
+        color: black;
+        background-color: #b686e0;
+        border-radius: 10px;
+        cursor: pointer;
+    }
+
+        #btnCreate:hover {
+            box-shadow: 0px 5px 10px black;
+            transition: box-shadow 0.4s;
+            background-color: #9955d4;
+            color: white;
+        }
+</style>
+<a id="btnCreate" class="btn" href="@Url.Action("Create", "User")">
+    <i class="fas fa-user-plus"></i>&nbsp; Create User
+</a>
+<br />
+<br />
+<div id="pagination" class="btn-group" role="group" aria-label="Basic outlined example"></div>
+
+<div id="customersList" class="badwiTable">
+    <!-- سيتم ملء الجدول هنا عبر AJAX -->
+</div>
+
+<div id="loading">
+    <i class="fas fa-spinner fa-spin"></i>&nbsp; Loading...
+</div>
+
+@section scripts {
+    <link href="~/css/badwitable.css" rel="stylesheet" />
+    <script src="~/js/badwitable.js" asp-append-version="true"></script>
+    <script src="~/js/pages/customer-index.js" asp-append-version="true"></script>
+    <script>
+        $(document).ready(function () {
+            getData({
+                id: 'customersList',
+                url: `/User/GetData`,
+                ControllerName: `User`,
+                headers: [
+                    {
+                        name: 'Id',
+                        label: 'Id'
+                    },
+                    {
+                        name: 'UserTypeId',
+                        label: 'UserTypeId'
+                    },
+                    {
+                        name: 'Username',
+                        label: 'Username'
+                    },
+                    {
+                        name: 'Password',
+                        label: 'Password'
+                    },
+                    {
+                        name: 'Email',
+                        label: 'Email'
+                    },
+                    {
+                        name: 'FirstName',
+                        label: 'FirstName'
+                    },
+                    {
+                        name: 'LastName',
+                        label: 'LastName'
+                    },
+                    {
+                        name: 'MobileNo',
+                        label: 'Mobile No'
+                    },
+                    {
+                        name: 'Action',
+                        label: 'Action',
+                        isHeadOnly: true,
+                        customHtml: function (record) {
+                            return `
+                                        <a class="btn btn-outline-primary" href="/User/Edit?id=${record['id']}">
+                                            <i class="fas fa-edit"></i>&nbsp; Edit
+                                        </a>
+                                        <a href="javascript:void(0);" onclick="deleteCustomer(${record['id']})" class="btn btn-outline-danger">
+                                            <i class="fas fa-trash"></i>&nbsp; Delete
+                                        </a>
+                                                <a class="btn btn-outline-success" href="/User/Details?id=${record['id']}">
+                                            <i class="fas fa-info-circle"></i>&nbsp; Details
+                                        </a>
+                                    `;
+                        }
+                    },
+                ],
+            });
+        });
+    </script>
+}
+
+
+
+
+@*
+@using MyFirstAPP.Models;
+@using MyFirstAPP.DAL.Entities;
+@model IEnumerable<User>
+ 
+@{
+    ViewData["Title"] = "User Index";
+}
+
+<style>
+    #btnCreate {
+        width: 300px;
+        height: 50px;
+        border: none;
+        padding: 10px;
+        color: black;
+        background-color: #b686e0;
+        border-radius: 10px;
+    }
+
+        #btnCreate:hover {
+            box-shadow: 2px 5px 9px black;
+        }
+</style>
+
+<a id="btnCreate" class="btn" asp-controller="User" asp-action="Create">
+    <i class="fas fa-user-plus"></i>
+    &nbsp;
+    Create User</a>
+<br />
+<br />
+
+<table class="badwiTable">
+    <thead>
+        <tr>
+            <td>Id</td>
+            <td>UserTypeId</td>
+            <td>Username</td>
+            <td>Password</td>
+            <td>Email</td>
+            <td>FirstName</td>
+            <td>LastName</td>
+            <td>MobileNo</td>
+            <td>Action</td>
+
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model != null)
+        {
+            @foreach (var item in Model)
+            {
+                <tr id="user-@item.Id">
+                    <td>@item.UserTypeId</td>
+                    <td>@item.Username</td>
+                    <td>@item.Password</td>
+                    <td>@item.Email</td>
+                    <td>@item.FirstName</td>
+                    <td>@item.LastName</td>
+                    <td>@item.MobileNo</td>
+                <td>
+                        <!-- زر التعديل -->
+                        <a class="btn btn-primary" asp-controller="User" asp-action="Edit" asp-route-id="@item.Id">
+                            <i class="fas fa-edit"></i>
+                            &nbsp;
+                            Edit</a>
+
+                        <!-- زر الحذف -->
+
+                        <a class="btn btn-danger" href="javascript:void(0);" onclick="deleteUser(@item.Id)">
+                            <i class="fas fa-trash"></i>
+                            &nbsp;
+                            Delete
+                        </a>
+
+                        <!-- زر التفاصيل -->
+                        <a class="btn btn-success" asp-controller="User" asp-action="Details" asp-route-id="@item.Id">
+                            <i class="fas fa-info-circle"></i>
+                            &nbsp;
+                            Details</a>
+                    </td>
+                </tr>
+            }
+        }
+    </tbody>
+</table>
+
+<script>
+    function deleteUser(id) {
+        if (confirm("هل أنت متأكد أنك تريد الحذف؟")) {
+            $.ajax({
+                url: '/User/Delete',
+                type: 'POST',
+                data: { id: id },
+                success: function (result) {
+                    $('#user-' + id).remove(); // إزالة العنصر من واجهة المستخدم
+                    alert("تم الحذف بنجاح!");
+                },
+                error: function (xhr, status, error) {
+                    alert("حدث خطأ: " + error);
+                }
+            });
+        }
+    }
+
+
+</script>
+*@

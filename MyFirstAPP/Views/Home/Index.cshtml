@@ -1,0 +1,29 @@
+﻿@using MyFirstAPP.Models;
+
+<style>
+    #GoLogin{
+        text-decoration:none;
+        background-color: #9386e4;
+        border:none;
+        border-radius:5px;
+        box-shadow:0px 2px 5px black;
+        color:black;
+        max-width:250px;
+        height:50px;
+        text-align:center;
+        
+    }
+    #GoLogin:hover{
+            box-shadow: 5px 5px 10px black;
+            color:white;
+            background-color: #835cdb;
+            
+
+        }
+</style>
+
+Home page content <br /><br />
+<a id="GoLogin" class="nav-link" asp-area="" asp-controller="Home" asp-action="Login">
+    <i class="fas fa-sign-in-alt"></i>
+    &nbsp;
+    Login page</a>
